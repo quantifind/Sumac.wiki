@@ -2,4 +2,4 @@
 * [[Nested Args|nesting]]
 * Validation
 * Custom Parsers
-* Defaults from Typesafe Configs
+* [[Defining Argument Defaults and Using Typesafe Configs|defaults]]
