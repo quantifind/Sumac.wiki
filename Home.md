@@ -1,5 +1,5 @@
 * [[Best Practices|Best-practices]]
-* [Nested Args][nesting]
+* [[Nested Args|nesting]]
 * Validation
 * Custom Parsers
 * Defaults from Typesafe Configs
