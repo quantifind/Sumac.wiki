@@ -15,8 +15,8 @@ You could either combine mix those traits together:
 or you could nest them together:
     
     trait NestedArgs extends FieldArgs {
-      var db: DBConnection = _
-      var user: UserInfo = _
+      var db: DBConnection = new DBConnection {}
+      var user: UserInfo = new UserInfo {}
     }
 
 This would result in the following argument names:
