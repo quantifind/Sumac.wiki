@@ -1,4 +1,4 @@
-* [Best Practices][Best-practices]
+* [[Best Practices|Best-practices]]
 * [Nested Args][nesting]
 * Validation
 * Custom Parsers
