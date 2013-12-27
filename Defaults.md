@@ -1,5 +1,4 @@
-
-# Pulling defaults from a Typesafe Config file
+# Defaults in Typesafe Config files
 
 # Default priority & validation
 
