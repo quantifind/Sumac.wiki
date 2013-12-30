@@ -62,18 +62,6 @@ The default behaviour is to use the library `ConfigFactory.load()` to load the c
 >
 > The idea is that libraries and frameworks should ship with a reference.conf in their jar. Applications should provide an application.conf.
 
-You can use the `addConfig` method to add config files that will take priority over the `application.conf` file.
-
-If you do not want at all the default loading behaviour of typesafe config to take place, you can set `useDefaultConfig` to `false`. Either in the implementation of the arguments holder, or before calling the `parse` function. In this case, you should specify the name of the conf file to load from the classpath using `ConfigFactory.load(filename)`.
-
-```scala
-val test = new MyArgs
-test.useDefaultConfig = false
-test.addConfig "alternate.conf"
-
-test.parse(Array[String]())
-```
-
 ## Default priority & validation
 
 * code defaults are lowest priority;
@@ -85,3 +73,41 @@ test.parse(Array[String]())
 
 While the typesafe config library provides its own parsing library, the values specified in the config files will be parsed with the sumac parsers in the same way as they would be parsed from the command line.
 
+## Custom config filenames
+
+You can use the `addConfig` method to add config files that will take priority over the `application.conf` file.
+
+If you do not want at all the default loading behaviour of typesafe config to take place, you can set `useDefaultConfig` to `false`. Either in the implementation of the arguments holder, or before calling the `parse` function. In this case, you should specify the name of the conf file to load from the classpath using `ConfigFactory.load(filename)`.
+
+```scala
+val test = new MyArgs
+test.useDefaultConfig = false
+test.addConfig("alternate.conf")
+
+test.parse(Array[String]())
+```
+
+## Loading a default config file based on a command line argument
+
+It is sometimes not desirable to hardcode the name of the config file to load. A practical use case for this is to have different configuration files for different environments, e.g. `dev`, `staging`, `production`. In this case, it is useful to load the configuration file based on the value of a command line argument. For instance, in our use case, we would have an environment argument: `MyApp --env dev`. 
+
+Sumac provides a simple modular way to perform such a task with the `ConfigFromArg` mixin:
+```scala
+class LoadFromArg extends FieldArgs with ConfigArgs with ConfigFromArg {
+  var env: String = "dev"
+  var arg1: Option[Duration] = None
+
+  useDefaultConfig = false
+
+  override lazy val configFilenameFromArg: Option[String] = {
+    env match {
+      case "production" => Some("application.conf")
+      case "dev" => Some("alternate.conf")
+      case _ => None
+    }
+  }
+}
+```
+
+When using this mixin, you need to implement the `configFilenameFromArgs: Option[String]` method (be careful, it cannot be overridden with a `val`). This method can use any field to decide of the config file to load.
+At the time of calling the `configFilenameFromArgs` method, the command line arguments will have been parsed and assigned to their field holders and all the previous default mixins will have been applied.
