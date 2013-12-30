@@ -39,6 +39,7 @@ The default behaviour is to use the library `ConfigFactory.load()` to load the c
 > 3. application.json (all resources on classpath with this name)
 > 4. application.properties (all resources on classpath with this name)
 > 5. reference.conf (all resources on classpath with this name)
+>
 > The idea is that libraries and frameworks should ship with a reference.conf in their jar. Applications should provide an application.conf
 
 ## Default priority & validation
