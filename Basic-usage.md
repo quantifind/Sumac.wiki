@@ -67,3 +67,5 @@ Sumac can also parse "containers" (except for basic types), such as:
 - `Map[K,V]`, with the format: `--arg key1:val1,key2:val2,key3:val3`
 
 ## [[Validation]]
+
+Sumac provides an easy [[Validation]] mechanism to restrict the accepted values.
