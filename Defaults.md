@@ -44,6 +44,6 @@ The default behaviour is to use the library `ConfigFactory.load()` to load the c
 ## Default priority & validation
 
 * code defaults are lowest priority;
-* when using `ConfigArgs`, the defaults will be loaded from the config file and ignored if a value is provided on the command line;
+* when using `ConfigArgs`, the defaults will be loaded from the config file only if no value is provided on the command line;
 * when using multiple default mixins, the defaults are applied in order of the mixins;
 * validation happens after all defaults have been applied
