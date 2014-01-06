@@ -18,7 +18,7 @@ Often, hard coding a default in the source is a bad idea. The first solution is 
 
 # Defaults in Typesafe Config files
 
-Sumac also provides a mixin trait `ConfigArgs` that will automatically load the default values from a config file using the [Typesafe Config Library](http://typesafehub.github.io/config/). 
+Sumac also provides a mixin trait `ConfigArgs` that will automatically load the default values from a config file using the [Typesafe Config Library](http://typesafehub.github.io/config/), which is available in the "sumac-ext" package.
 
 ```scala
 class MyArgs extends FieldArgs with ConfigArgs {
