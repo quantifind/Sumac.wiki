@@ -22,19 +22,24 @@ trait MyArgs extends FieldsArgs {
 
 ## Custom validation annotations
 
-You can also _"easily"_ create your own annotation for simplifying reusability:
+You can also _"easily"_ create your own annotation for simplifying reusability.  First define the annotation in java:
 
-```scala
+```java
 import java.lang.annotation.ElementType;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 
-import com.quantifind.sumac.{FieldArgs, ArgException}
 
 @Retention(RetentionPolicy.RUNTIME)
 @Target(ElementType.FIELD)
 public @interface ThreeOrFour {}
+```
+
+then in your arg class, you can associate a function with the annotation with a call to `registerAnnotationValidation`
+
+```scala
+import com.quantifind.sumac.{FieldArgs, ArgException}
 
 class UserDefinedAnnotationArgs extends FieldArgs {
   @ThreeOrFour
@@ -47,3 +52,5 @@ class UserDefinedAnnotationArgs extends FieldArgs {
   }
 }
 ```
+
+Note that you'd normally just call `registerAnnotationValidation` once, in your [base trait](https://github.com/quantifind/Sumac/wiki/Best-Practices#create-your-own-trait-that-extends-fieldargs)
