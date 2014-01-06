@@ -37,7 +37,7 @@ class ArgsWithCustomType extends FieldArgs {
 
 Note that the Parser api may change in future releases.  In particular:
 
-1. Parsers will no longer be registered globally -- each `Args` class can register its own parsers.  See https://github.com/quantifind/Sumac/issues/25
-2. Parsers will change from using Java Reflection to Scala Reflection.  See https://github.com/quantifind/Sumac/issues/13.  However, this will not happen in the near future -- not at least until scala 2.11.
+1. Parsers will no longer be registered globally -- [each `Args` class will register its own parsers](https://github.com/quantifind/Sumac/issues/25).
+2. Parsers will [change from Java Reflection to Scala Reflection](https://github.com/quantifind/Sumac/issues/13).  However, this will not happen in the near future -- not at least until scala 2.11.
 
 Think you've created a parser that is useful to others also?  Please submit it!  We want to keep the core project free of external dependencies, but for now the "sumac-ext" project is a dumping ground for anything that integrates with 3rd party libs.  Just add your parser in there, and submit a pull request.
