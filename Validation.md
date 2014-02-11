@@ -4,7 +4,7 @@ The domain of the arguments is usually not the whole range allowed by the suppor
 
 Sumac already provides a number of predefined validators that can be added by using annotations on the fields, these are:
 - `@Required`, the field has to be provided on the command line, otherwise a `ArgException` will be thrown.
-- `@Positive`, the numeral field should be greater or equal to 0
+- `@Positive`, the numeral field should be greater than 0.
 - `@Range(min=a,max=b)`, the numeral field should be within a specific range
 
 ## Custom one-shot validations
