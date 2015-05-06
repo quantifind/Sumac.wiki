@@ -1,4 +1,4 @@
-* `java.lang.InstantiationException` with nested args
+## `java.lang.InstantiationException` with nested args
 
 When using [[nested args|nesting]], you can run into `InstantiationException`s if you nest an uninitialized trait.  Eg., given this definition:
 
@@ -22,3 +22,23 @@ or
       var stuff: Inner = new Inner{}
     }
 
+## Runtime `Exception in thread "main" com.quantifind.sumac.ArgException: unknown option xyz`
+
+When using a `joda.DateTime` argument, you must register a DateTime parser. Otherwise Sumac will skip that argument (as it does for any argument it doesn't know how to handle).  The result is that you'll get a runtime exception when trying to pass the argument on the command line (but not otherwise).  Consider the following code:
+
+    trait MyArgs extends FieldArgs {
+      var start: DateTime = new DateTime("2015-04-01")
+    }
+
+If you run a program that uses `MyArgs` without specifying `--start`, things will work as expected with the default value specified.  But if you do specify `--start 2015-04-18` or any other date/time, then you'll get:
+
+    Exception in thread "main" com.quantifind.sumac.ArgException: unknown option start
+
+So the correct code should be:
+
+    trait MyArgs extends FieldArgs {
+      registerParser(USDateTimeParser)
+      var start: DateTime = new DateTime("2015-04-01")
+    }
+
+And remember that, conforming with [Best Practices](https://github.com/quantifind/Sumac/wiki/Best-Practices#create-your-own-trait-that-extends-fieldargs), it is advisable to define your own base trait and use that everywhere instead of using `FieldArgs` directly.
